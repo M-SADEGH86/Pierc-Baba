@@ -1,4 +1,13 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Scope } from '@nestjs/common';
+import { REQUEST } from '@nestjs/core';
+import { Request } from 'express';
 
-@Injectable()
-export class UserService {}
+@Injectable({ scope: Scope.REQUEST })
+export class UserService {
+  constructor(@Inject(REQUEST) private readonly req: Request) {}
+
+  profile () {
+    const {user} = this.req
+    return user
+  }
+}

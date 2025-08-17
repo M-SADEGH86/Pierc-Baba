@@ -23,7 +23,7 @@ export class RoleGuard implements CanActivate {
       context.getHandler(),
     ]);
     // console.log(requiredRole)
-    if (requiredRole.length === 0 || !requiredRole) return true
+    if (requiredRole?.length === 0 || !requiredRole) return true
     let isAccess = requiredRole.includes(user.role)
     // console.log(isAccess)
     if (isAccess) return true
